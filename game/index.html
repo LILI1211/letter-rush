@@ -312,11 +312,11 @@ $("submitBtn").onclick=submitWord;
 $("clearBtn").onclick=()=>{current=[];renderTiles()};
 $("shuffleBtn").onclick=()=>{rack.sort(()=>Math.random()-.5);current=[];renderTiles()};
 $("swapBtn").onclick=()=>{if(!playing||swaps<1)return;swaps--;const i=Math.floor(Math.random()*7);rack[i]=LETTERS[Math.floor(Math.random()*LETTERS.length)];current=[];renderTiles();$("swapBtn").textContent="Swap 1 tile (0 left)";msg("Swapped one tile.","info")};
-$("startBtn").onclick=startGame;
-$("againBtn").onclick=startGame;
+$("startBtn").onclick=e=>{e.currentTarget.blur();startGame()};
+$("againBtn").onclick=e=>{e.currentTarget.blur();startGame()};
 $("dailyBtn").onclick=()=>{seedMode="daily";msg("Daily seed selected — press Start.","info")};
 $("randomBtn").onclick=()=>{seedMode="random";newRack(null);$("seedLabel").textContent="Seed: random";msg("Fresh random rack — press Start.","info")};
-document.addEventListener("keydown",e=>{if(!playing)return;if(e.key==="Enter"){submitWord()}else if(e.key==="Backspace"){current.pop();renderTiles()}else if(e.key===" "){e.preventDefault();rack.sort(()=>Math.random()-.5);current=[];renderTiles()}else{const L=e.key.toUpperCase();if(/^[A-Z]$/.test(L)){const i=rack.findIndex((x,j)=>x===L&&!current.includes(j));if(i>=0)toggleTile(i)}}});
+document.addEventListener("keydown",e=>{if(!playing)return;if(e.key==="Enter"){e.preventDefault();submitWord()}else if(e.key==="Backspace"){current.pop();renderTiles()}else if(e.key===" "){e.preventDefault();rack.sort(()=>Math.random()-.5);current=[];renderTiles()}else{const L=e.key.toUpperCase();if(/^[A-Z]$/.test(L)){const i=rack.findIndex((x,j)=>x===L&&!current.includes(j));if(i>=0)toggleTile(i)}}});
 newRack(null);updateHud();
 </script>
 </body>
